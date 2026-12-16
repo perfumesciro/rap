@@ -1,33 +1,48 @@
-/* =====================================================
-   CHESS SCOUT — ESTILO GENERAL
-===================================================== */
+/* =========================================================
+   CHESS SCOUT — ESTILO CLARO TIPO LICHESS
+   ========================================================= */
 
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
+    margin: 0;
+
     background: #fff7f5;
-    color: #292522;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
+
+    color: #252321;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
 }
 
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
 header {
-    height: 75px;
+    height: 70px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 6%;
+
     background: #fff1e8;
+
     border-bottom: 1px solid #eadfd9;
 }
 
 .logo {
     font-size: 25px;
-    font-weight: 800;
+
+    font-weight: bold;
+
     letter-spacing: -0.5px;
 }
 
@@ -37,117 +52,92 @@ header {
 
 .subtitle {
     color: #756d68;
+
     font-size: 14px;
 }
 
+
+/* =========================================================
+   CONTENIDO
+   ========================================================= */
+
 main {
     width: 90%;
+
     max-width: 1150px;
+
     margin: auto;
-    padding-bottom: 60px;
 }
 
 
-/* =====================================================
-   PESTAÑAS LICHESS / CHESS.COM
-===================================================== */
+/* =========================================================
+   BUSCADOR
+   ========================================================= */
 
-.platform-tabs {
-    display: flex;
-    gap: 10px;
-    margin: 28px 0 22px;
-    padding: 6px;
+.hero {
+    margin-top: 40px;
+
+    padding: 35px;
+
     background: #fff1e8;
+
     border: 1px solid #eadfd9;
-    border-radius: 14px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 2px 5px rgba(80, 55, 40, 0.05);
 }
 
-.platform-tab {
-    flex: 1;
-    min-height: 48px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: transparent;
+.hero h1 {
+    margin: 0;
+
+    font-size: 38px;
+
+    letter-spacing: -0.8px;
+
+    color: #282522;
+}
+
+.hero p {
     color: #756d68;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
 
-.platform-tab:hover {
-    background: #fff7f2;
-    color: #30251d;
-}
-
-.platform-tab.active {
-    background: #e8ad73;
-    color: #30251d;
-    box-shadow: 0 2px 5px rgba(80, 55, 40, .08);
-}
-
-.platform-panel {
-    display: none;
-}
-
-.platform-panel.active {
-    display: block;
-}
-
-
-/* =====================================================
-   PANELES
-===================================================== */
-
-.panel {
-    margin-top: 20px;
-    padding: 25px;
-    background: #fff1e8;
-    border: 1px solid #eadfd9;
-    border-radius: 15px;
-    box-shadow: 0 2px 5px rgba(80, 55, 40, .04);
-}
-
-.panel h1 {
-    margin-bottom: 12px;
-    font-size: 32px;
-    letter-spacing: -.7px;
-}
-
-.panel h2 {
-    margin-bottom: 18px;
-    color: #292522;
-    font-size: 21px;
-}
-
-.panel p {
-    color: #756d68;
     line-height: 1.6;
 }
 
 
-/* =====================================================
-   BUSCADOR
-===================================================== */
+/* =========================================================
+   BARRA DE BÚSQUEDA
+   ========================================================= */
 
 .search {
     display: flex;
+
     gap: 12px;
+
     margin-top: 25px;
 }
 
 .search input {
     flex: 1;
-    min-width: 0;
+
     height: 55px;
+
     padding: 0 18px;
+
     border-radius: 12px;
+
     border: 1px solid #dfd3cc;
+
     background: #fff7f5;
+
     color: #292623;
+
     font-size: 16px;
+
     outline: none;
-    transition: .2s;
+
+    transition: 0.2s;
 }
 
 .search input::placeholder {
@@ -156,277 +146,315 @@ main {
 
 .search input:focus {
     border-color: #e1a66c;
-    box-shadow: 0 0 0 3px rgba(225, 166, 108, .14);
+
+    box-shadow:
+        0 0 0 3px rgba(225, 166, 108, 0.14);
 }
+
+
+/* BOTÓN */
 
 .search button {
     border: 0;
-    padding: 0 28px;
+
+    padding: 0 30px;
+
     border-radius: 12px;
+
     background: #e8ad73;
+
     color: #30251d;
+
     font-weight: bold;
+
     cursor: pointer;
-    transition: .2s;
+
+    transition: 0.2s;
 }
 
 .search button:hover {
     background: #dda064;
+
     transform: translateY(-1px);
 }
 
-button:disabled {
-    opacity: .6;
+.search button:disabled {
+    opacity: 0.65;
+
     cursor: wait;
+
     transform: none;
 }
 
 
-/* =====================================================
+/* =========================================================
    CARGANDO
-===================================================== */
+   ========================================================= */
 
-#loading,
-#chesscomLoading {
+#loading {
     display: none;
+
     margin-top: 22px;
+
     padding: 16px;
+
     background: #fff7f2;
+
     border: 1px solid #eeddd2;
+
     border-radius: 12px;
+
     color: #665e59;
 }
 
-#loadingTexto,
-#chesscomLoadingTexto {
-    margin-top: 7px;
+#loadingTitulo {
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: #3a332e;
+}
+
+#loadingTexto {
+    margin-top: 5px;
+
     font-size: 14px;
+
     color: #817770;
 }
 
-.loader {
-    width: 25px;
-    height: 25px;
-    margin-bottom: 12px;
-    border: 3px solid #f0ddd0;
-    border-top-color: #c4864d;
-    border-radius: 50%;
-    animation: girar .8s linear infinite;
+
+/* BARRA DE CARGA */
+
+.loading-bar {
+    width: 100%;
+
+    height: 7px;
+
+    margin-top: 13px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: #f0ddd0;
 }
 
-@keyframes girar {
-    to {
-        transform: rotate(360deg);
-    }
+#loadingProgreso {
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    background: #e3a56b;
+
+    transition:
+        width 0.35s ease;
 }
 
 
-/* =====================================================
-   ERRORES
-===================================================== */
+/* =========================================================
+   ERROR
+   ========================================================= */
 
-.error,
-.error-message {
-    margin-top: 15px;
+#error {
     color: #bd5b51;
+
+    margin-top: 15px;
+
     font-size: 14px;
-    line-height: 1.5;
 }
 
 
-/* =====================================================
+/* =========================================================
+   RESULTADOS
+   ========================================================= */
+
+.resultado {
+    display: none;
+
+    margin-bottom: 60px;
+}
+
+
+/* =========================================================
+   JUGADOR
+   ========================================================= */
+
+.player-card {
+    margin-top: 20px;
+
+    background: #fff1e8;
+
+    border: 1px solid #eadfd9;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 2px 5px rgba(80, 55, 40, 0.04);
+}
+
+.player-name {
+    font-size: 30px;
+
+    font-weight: bold;
+
+    color: #292522;
+}
+
+.player-data {
+    color: #756d68;
+
+    margin-top: 8px;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
    ESTADÍSTICAS
-===================================================== */
+   ========================================================= */
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
     gap: 12px;
-    margin-top: 20px;
+
+    margin-top: 15px;
 }
 
 .stat {
-    padding: 20px;
     background: #fff1e8;
+
     border: 1px solid #eadfd9;
+
+    padding: 20px;
+
     border-radius: 14px;
-    box-shadow: 0 2px 4px rgba(80, 55, 40, .035);
+
+    box-shadow:
+        0 2px 4px rgba(80, 55, 40, 0.035);
 }
 
 .stat span {
     color: #817871;
+
     font-size: 13px;
 }
 
 .stat strong {
     display: block;
-    margin-top: 9px;
+
+    font-size: 28px;
+
+    margin-top: 8px;
+
     color: #292522;
-    font-size: 27px;
 }
 
-.stat.win strong {
+
+/* =========================================================
+   RESULTADOS
+   ========================================================= */
+
+.win strong {
     color: #4c9a61;
 }
 
-.stat.draw strong {
+.draw strong {
     color: #b18a26;
 }
 
-.stat.loss strong {
+.loss strong {
     color: #c75f55;
 }
 
 
-/* =====================================================
-   PERFIL
-===================================================== */
+/* =========================================================
+   PANELES
+   ========================================================= */
 
-.profile-panel {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+.panel {
+    margin-top: 20px;
+
+    background: #fff1e8;
+
+    border: 1px solid #eadfd9;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 2px 5px rgba(80, 55, 40, 0.04);
 }
 
-.profile-info h2 {
-    margin-bottom: 8px;
-    font-size: 27px;
+.panel h2 {
+    margin-top: 0;
+
+    color: #292522;
 }
 
-.profile-info p {
-    margin-top: 5px;
+.info {
     color: #756d68;
-    font-size: 14px;
+
+    line-height: 1.6;
 }
 
 
-/* =====================================================
-   PERFIL CHESS.COM
-===================================================== */
-
-.chesscom-profile-header {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.chesscom-avatar {
-    width: 85px;
-    height: 85px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #eadfd9;
-    background: #fff7f2;
-}
-
-.chesscom-profile-header h2 {
-    margin-bottom: 8px;
-}
-
-.chesscom-profile a,
-#chesscomEnlace {
-    display: inline-block;
-    margin-top: 10px;
-    color: #b87532;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.chesscom-profile a:hover,
-#chesscomEnlace:hover {
-    text-decoration: underline;
-}
-
-
-/* =====================================================
-   RÉCORDS CHESS.COM
-===================================================== */
-
-.cc-records {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.record-card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 17px;
-    background: #fff7f2;
-    border: 1px solid #eaded6;
-    border-radius: 12px;
-}
-
-.record-card strong {
-    color: #302c29;
-    font-size: 16px;
-}
-
-.record-card span {
-    color: #756d68;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-
-/* =====================================================
-   INFORMACIÓN DEL PERFIL
-===================================================== */
-
-.cc-info {
-    display: grid;
-    gap: 0;
-}
-
-.profile-info-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 13px 0;
-    border-bottom: 1px solid #eadfd9;
-}
-
-.profile-info-row strong {
-    color: #403a35;
-    font-size: 14px;
-}
-
-.profile-info-row span {
-    color: #756d68;
-    text-align: right;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-
-/* =====================================================
+/* =========================================================
    APERTURAS
-===================================================== */
+   ========================================================= */
 
 .opening {
-    margin-top: 12px;
-    overflow: hidden;
+    padding: 0;
+
+    margin-top: 10px;
+
     background: #fff7f2;
+
     border: 1px solid #eaded6;
+
     border-radius: 12px;
-    transition: .2s;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
 }
 
 .opening:hover {
     border-color: #dfc4ae;
-    box-shadow: 0 2px 5px rgba(100, 65, 40, .04);
+
+    box-shadow:
+        0 2px 5px rgba(100, 65, 40, 0.04);
 }
+
+
+/* =========================================================
+   CABECERA DE APERTURA
+   ========================================================= */
 
 .opening-title {
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 15px;
+
     padding: 17px 18px;
+
     cursor: pointer;
+
     user-select: none;
 }
 
@@ -442,10 +470,19 @@ button:disabled {
     color: #b87532;
 }
 
+
+/* =========================================================
+   FLECHA
+   ========================================================= */
+
 .opening-title::before {
     content: "▸";
+
     color: #c4864d;
+
     font-size: 17px;
+
+    margin-right: 2px;
 }
 
 .opening.open > .opening-title::before {
@@ -453,48 +490,77 @@ button:disabled {
 }
 
 
-/* =====================================================
-   BARRAS DE SCORE
-===================================================== */
+/* =========================================================
+   BARRA
+   ========================================================= */
 
 .bar {
-    height: 7px;
-    margin: 0 18px 12px;
-    overflow: hidden;
+    height: 6px;
+
     background: #f0dfd4;
+
     border-radius: 10px;
+
+    margin:
+        0
+        18px
+        12px;
+
+    overflow: hidden;
 }
 
 .bar div {
     height: 100%;
+
     background: #dda064;
+
     border-radius: 10px;
-    transition: width .3s;
 }
+
+
+/* =========================================================
+   INFORMACIÓN APERTURA
+   ========================================================= */
 
 .opening-data {
-    padding: 0 18px 16px;
     color: #817871;
+
     font-size: 13px;
-    line-height: 1.5;
+
+    padding:
+        0
+        18px
+        16px;
 }
 
 
-/* =====================================================
-   CONTENIDO DE APERTURAS
-===================================================== */
+/* =========================================================
+   CONTENIDO DE APERTURA
+   ========================================================= */
 
 .opening-content {
     padding-bottom: 12px;
 }
 
+
+/* =========================================================
+   VARIANTES
+   ========================================================= */
+
 .variant {
-    margin: 10px 12px;
-    padding: 16px;
     background: #fff1e8;
+
     border: 1px solid #eaded6;
+
+    padding: 16px;
+
     border-radius: 11px;
-    transition: .2s;
+
+    margin:
+        10px 12px;
+
+    transition:
+        0.2s;
 }
 
 .variant:hover {
@@ -503,52 +569,115 @@ button:disabled {
 
 .variant-top {
     display: flex;
+
     justify-content: space-between;
+
     gap: 10px;
+
+    cursor: pointer;
+
+    user-select: none;
 }
 
 .variant-top strong:first-child {
     color: #403a35;
 }
 
+.variant-top strong:last-child {
+    color: #b87532;
+}
 
-/* =====================================================
+
+/* =========================================================
    MOVIMIENTOS
-===================================================== */
+   ========================================================= */
 
 .moves {
     margin-top: 11px;
+
     padding: 12px;
-    overflow-x: auto;
+
     background: #fff8f5;
+
     border: 1px solid #eee0d8;
+
     border-radius: 8px;
-    color: #514a45;
+
     font-family: monospace;
+
+    color: #514a45;
+
     line-height: 1.7;
-    white-space: normal;
+
+    overflow-x: auto;
 }
 
 
-/* =====================================================
+/* =========================================================
+   DATOS VARIANTE
+   ========================================================= */
+
+.variant-data {
+    color: #817871;
+
+    margin-top: 9px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   BOTÓN MOSTRAR PARTIDAS
+   ========================================================= */
+
+.show-games {
+    margin-top: 13px;
+
+    padding: 8px 13px;
+
+    border: 1px solid #dfc5b2;
+
+    border-radius: 8px;
+
+    background: #fff7f2;
+
+    color: #9a6438;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.show-games:hover {
+    background: #ffe9d9;
+
+    border-color: #d6ad8e;
+}
+
+
+/* =========================================================
    PARTIDAS
-===================================================== */
-
-.opening-games {
-    margin: 0 12px 12px;
-}
+   ========================================================= */
 
 .game {
-    margin-top: 9px;
     padding: 14px 16px;
+
     background: #fffaf7;
+
     border: 1px solid #eaded6;
+
     border-radius: 9px;
-    transition: .2s;
+
+    margin-top: 8px;
+
+    transition: 0.2s;
 }
 
 .game:hover {
     border-color: #d8bda7;
+
     background: #fff5ef;
 }
 
@@ -556,51 +685,62 @@ button:disabled {
     color: #302c29;
 }
 
+.game span {
+    color: #8b817a;
+
+    margin:
+        0 7px;
+}
+
 .game-data {
-    margin-top: 7px;
     color: #817871;
+
+    margin-top: 7px;
+
     font-size: 13px;
 }
 
+
+/* =========================================================
+   ENLACES
+   ========================================================= */
+
 .game a {
     display: inline-block;
+
     margin-top: 9px;
+
     color: #b87532;
-    font-size: 13px;
-    font-weight: 600;
+
     text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
 }
 
 .game a:hover {
     color: #955d2c;
+
     text-decoration: underline;
 }
 
 
-/* =====================================================
-   INFORMACIÓN Y NOTAS
-===================================================== */
+/* =========================================================
+   PARTIDAS DE APERTURA
+   ========================================================= */
 
-.info {
-    color: #756d68;
-    line-height: 1.6;
-}
-
-#ccAnalysisNote {
-    margin-top: 15px;
-}
-
-.data-note {
-    margin-top: 18px;
-    color: #817871;
-    font-size: 13px;
-    line-height: 1.6;
+.opening-games {
+    margin:
+        0
+        12px
+        12px;
 }
 
 
-/* =====================================================
+/* =========================================================
    SCROLLBAR
-===================================================== */
+   ========================================================= */
 
 ::-webkit-scrollbar {
     width: 9px;
@@ -612,6 +752,7 @@ button:disabled {
 
 ::-webkit-scrollbar-thumb {
     background: #dccfc8;
+
     border-radius: 10px;
 }
 
@@ -620,53 +761,52 @@ button:disabled {
 }
 
 
-/* =====================================================
+/* =========================================================
    SELECCIÓN DE TEXTO
-===================================================== */
+   ========================================================= */
 
 ::selection {
     background: #ffd9bd;
+
     color: #35291f;
 }
 
 
-/* =====================================================
-   RESPONSIVE — TABLETS
-===================================================== */
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 900px) {
 
     .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(2, 1fr);
     }
 
 }
 
 
-/* =====================================================
-   RESPONSIVE — CELULARES
-===================================================== */
+/* =========================================================
+   TABLET / CELULAR
+   ========================================================= */
 
 @media (max-width: 700px) {
 
     header {
-        padding: 0 5%;
+        padding:
+            0 5%;
     }
 
     .subtitle {
         display: none;
     }
 
-    main {
-        width: 94%;
+    .hero {
+        padding: 25px;
     }
 
-    .panel {
-        padding: 20px;
-    }
-
-    .panel h1 {
-        font-size: 27px;
+    .hero h1 {
+        font-size: 30px;
     }
 
     .search {
@@ -674,95 +814,40 @@ button:disabled {
     }
 
     .search button {
-        min-height: 50px;
-    }
-
-    .platform-tabs {
-        margin-top: 20px;
-    }
-
-    .cc-records {
-        grid-template-columns: 1fr;
-    }
-
-    .chesscom-profile-header {
-        align-items: flex-start;
-        gap: 13px;
-    }
-
-    .chesscom-avatar {
-        width: 65px;
-        height: 65px;
+        height: 50px;
     }
 
 }
 
 
-/* =====================================================
-   RESPONSIVE — CELULARES PEQUEÑOS
-===================================================== */
+/* =========================================================
+   CELULAR PEQUEÑO
+   ========================================================= */
 
 @media (max-width: 500px) {
 
-    .logo {
-        font-size: 22px;
-    }
-
-    .platform-tab {
-        font-size: 13px;
-        min-height: 44px;
+    main {
+        width: 94%;
     }
 
     .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
+        grid-template-columns: 1fr;
     }
 
-    .stat {
-        padding: 15px;
-    }
-
-    .stat strong {
-        font-size: 23px;
+    .player-name {
+        font-size: 25px;
     }
 
     .panel {
-        padding: 17px;
+        padding: 18px;
     }
 
-    .panel h1 {
-        font-size: 24px;
+    .hero {
+        margin-top: 20px;
     }
 
-    .panel h2 {
-        font-size: 19px;
-    }
-
-    .chesscom-avatar {
-        width: 55px;
-        height: 55px;
-    }
-
-    .profile-info-row {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .profile-info-row span {
-        text-align: left;
-    }
-
-    .opening-title {
-        gap: 8px;
-        padding: 14px;
-    }
-
-    .opening-title strong {
-        font-size: 13px;
-    }
-
-    .variant {
-        padding: 12px;
+    .hero h1 {
+        font-size: 28px;
     }
 
 }

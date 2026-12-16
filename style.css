@@ -1,5 +1,6 @@
+
 /* =========================================================
-   CHESS SCOUT — ESTILO CLARO TIPO LICHESS
+   CHESS SCOUT — DISEÑO GENERAL
    ========================================================= */
 
 * {
@@ -8,41 +9,24 @@
 
 body {
     margin: 0;
-
     background: #fff7f5;
-
     color: #252321;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
 header {
-    height: 70px;
-
+    min-height: 70px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 0 6%;
-
     background: #fff1e8;
-
     border-bottom: 1px solid #eadfd9;
 }
 
 .logo {
     font-size: 25px;
-
     font-weight: bold;
-
     letter-spacing: -0.5px;
 }
 
@@ -52,92 +36,59 @@ header {
 
 .subtitle {
     color: #756d68;
-
     font-size: 14px;
 }
 
+/* CONTENIDO */
 
-/* =========================================================
-   CONTENIDO
-   ========================================================= */
-
-main {
+main,
+.cc-main {
     width: 90%;
-
     max-width: 1150px;
-
     margin: auto;
 }
 
-
-/* =========================================================
-   BUSCADOR
-   ========================================================= */
+/* BUSCADOR */
 
 .hero {
-    margin-top: 40px;
-
+    margin-top: 30px;
     padding: 35px;
-
     background: #fff1e8;
-
     border: 1px solid #eadfd9;
-
     border-radius: 18px;
-
-    box-shadow:
-        0 2px 5px rgba(80, 55, 40, 0.05);
+    box-shadow: 0 2px 5px rgba(80,55,40,.05);
 }
 
 .hero h1 {
     margin: 0;
-
     font-size: 38px;
-
-    letter-spacing: -0.8px;
-
+    letter-spacing: -.8px;
     color: #282522;
 }
 
 .hero p {
     color: #756d68;
-
     line-height: 1.6;
 }
 
-
-/* =========================================================
-   BARRA DE BÚSQUEDA
-   ========================================================= */
-
 .search {
     display: flex;
-
     gap: 12px;
-
     margin-top: 25px;
 }
 
 .search input {
     flex: 1;
-
+    min-width: 0;
     height: 55px;
-
     padding: 0 18px;
-
     border-radius: 12px;
-
     border: 1px solid #dfd3cc;
-
     background: #fff7f5;
-
     color: #292623;
-
     font-size: 16px;
-
     outline: none;
-
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .search input::placeholder {
@@ -146,222 +97,143 @@ main {
 
 .search input:focus {
     border-color: #e1a66c;
-
-    box-shadow:
-        0 0 0 3px rgba(225, 166, 108, 0.14);
+    box-shadow: 0 0 0 3px rgba(225,166,108,.14);
 }
-
-
-/* BOTÓN */
 
 .search button {
     border: 0;
-
     padding: 0 30px;
-
     border-radius: 12px;
-
     background: #e8ad73;
-
     color: #30251d;
-
     font-weight: bold;
-
     cursor: pointer;
-
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .search button:hover {
     background: #dda064;
-
     transform: translateY(-1px);
 }
 
 .search button:disabled {
-    opacity: 0.65;
-
+    opacity: .65;
     cursor: wait;
-
     transform: none;
 }
 
+/* CARGANDO */
 
-/* =========================================================
-   CARGANDO
-   ========================================================= */
-
-#loading {
+#loading,
+.cc-loading {
     display: none;
-
     margin-top: 22px;
-
     padding: 16px;
-
     background: #fff7f2;
-
     border: 1px solid #eeddd2;
-
     border-radius: 12px;
-
     color: #665e59;
 }
 
 #loadingTitulo {
     font-size: 16px;
-
     font-weight: bold;
-
     color: #3a332e;
 }
 
 #loadingTexto {
     margin-top: 5px;
-
     font-size: 14px;
-
     color: #817770;
 }
 
-
-/* BARRA DE CARGA */
-
 .loading-bar {
     width: 100%;
-
     height: 7px;
-
     margin-top: 13px;
-
     overflow: hidden;
-
     border-radius: 10px;
-
     background: #f0ddd0;
 }
 
 #loadingProgreso {
     width: 0%;
-
     height: 100%;
-
     border-radius: 10px;
-
     background: #e3a56b;
-
-    transition:
-        width 0.35s ease;
+    transition: width .35s ease;
 }
 
+/* ERRORES */
 
-/* =========================================================
-   ERROR
-   ========================================================= */
-
-#error {
+#error,
+#chesscomError {
     color: #bd5b51;
-
     margin-top: 15px;
-
     font-size: 14px;
 }
 
-
-/* =========================================================
-   RESULTADOS
-   ========================================================= */
+/* RESULTADOS */
 
 .resultado {
     display: none;
-
     margin-bottom: 60px;
 }
 
-
-/* =========================================================
-   JUGADOR
-   ========================================================= */
+/* JUGADOR */
 
 .player-card {
     margin-top: 20px;
-
     background: #fff1e8;
-
     border: 1px solid #eadfd9;
-
     border-radius: 15px;
-
     padding: 25px;
-
-    box-shadow:
-        0 2px 5px rgba(80, 55, 40, 0.04);
+    box-shadow: 0 2px 5px rgba(80,55,40,.04);
 }
 
 .player-name {
     font-size: 30px;
-
     font-weight: bold;
-
     color: #292522;
+    overflow-wrap: anywhere;
 }
 
 .player-data {
     color: #756d68;
-
     margin-top: 8px;
-
     font-size: 14px;
 }
 
-
-/* =========================================================
-   ESTADÍSTICAS
-   ========================================================= */
+/* ESTADÍSTICAS */
 
 .stats {
     display: grid;
-
-    grid-template-columns:
-        repeat(5, 1fr);
-
+    grid-template-columns: repeat(5,1fr);
     gap: 12px;
-
     margin-top: 15px;
 }
 
 .stat {
+    min-width: 0;
     background: #fff1e8;
-
     border: 1px solid #eadfd9;
-
     padding: 20px;
-
     border-radius: 14px;
-
-    box-shadow:
-        0 2px 4px rgba(80, 55, 40, 0.035);
+    box-shadow: 0 2px 4px rgba(80,55,40,.035);
 }
 
 .stat span {
     color: #817871;
-
     font-size: 13px;
 }
 
 .stat strong {
     display: block;
-
     font-size: 28px;
-
     margin-top: 8px;
-
     color: #292522;
+    overflow-wrap: anywhere;
 }
-
-
-/* =========================================================
-   RESULTADOS
-   ========================================================= */
 
 .win strong {
     color: #4c9a61;
@@ -375,86 +247,51 @@ main {
     color: #c75f55;
 }
 
-
-/* =========================================================
-   PANELES
-   ========================================================= */
+/* PANELES */
 
 .panel {
     margin-top: 20px;
-
     background: #fff1e8;
-
     border: 1px solid #eadfd9;
-
     border-radius: 15px;
-
     padding: 25px;
-
-    box-shadow:
-        0 2px 5px rgba(80, 55, 40, 0.04);
+    box-shadow: 0 2px 5px rgba(80,55,40,.04);
 }
 
 .panel h2 {
     margin-top: 0;
-
     color: #292522;
 }
 
 .info {
     color: #756d68;
-
     line-height: 1.6;
 }
 
-
-/* =========================================================
-   APERTURAS
-   ========================================================= */
+/* APERTURAS */
 
 .opening {
     padding: 0;
-
     margin-top: 10px;
-
     background: #fff7f2;
-
     border: 1px solid #eaded6;
-
     border-radius: 12px;
-
     overflow: hidden;
-
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s;
+    transition: border-color .2s, box-shadow .2s;
 }
 
 .opening:hover {
     border-color: #dfc4ae;
-
-    box-shadow:
-        0 2px 5px rgba(100, 65, 40, 0.04);
+    box-shadow: 0 2px 5px rgba(100,65,40,.04);
 }
-
-
-/* =========================================================
-   CABECERA DE APERTURA
-   ========================================================= */
 
 .opening-title {
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 15px;
-
     padding: 17px 18px;
-
     cursor: pointer;
-
     user-select: none;
 }
 
@@ -470,18 +307,10 @@ main {
     color: #b87532;
 }
 
-
-/* =========================================================
-   FLECHA
-   ========================================================= */
-
 .opening-title::before {
     content: "▸";
-
     color: #c4864d;
-
     font-size: 17px;
-
     margin-right: 2px;
 }
 
@@ -489,78 +318,39 @@ main {
     content: "▾";
 }
 
-
-/* =========================================================
-   BARRA
-   ========================================================= */
-
 .bar {
     height: 6px;
-
     background: #f0dfd4;
-
     border-radius: 10px;
-
-    margin:
-        0
-        18px
-        12px;
-
+    margin: 0 18px 12px;
     overflow: hidden;
 }
 
 .bar div {
     height: 100%;
-
     background: #dda064;
-
     border-radius: 10px;
 }
 
-
-/* =========================================================
-   INFORMACIÓN APERTURA
-   ========================================================= */
-
 .opening-data {
     color: #817871;
-
     font-size: 13px;
-
-    padding:
-        0
-        18px
-        16px;
+    padding: 0 18px 16px;
 }
-
-
-/* =========================================================
-   CONTENIDO DE APERTURA
-   ========================================================= */
 
 .opening-content {
     padding-bottom: 12px;
 }
 
-
-/* =========================================================
-   VARIANTES
-   ========================================================= */
+/* VARIANTES */
 
 .variant {
     background: #fff1e8;
-
     border: 1px solid #eaded6;
-
     padding: 16px;
-
     border-radius: 11px;
-
-    margin:
-        10px 12px;
-
-    transition:
-        0.2s;
+    margin: 10px 12px;
+    transition: .2s;
 }
 
 .variant:hover {
@@ -569,13 +359,9 @@ main {
 
 .variant-top {
     display: flex;
-
     justify-content: space-between;
-
     gap: 10px;
-
     cursor: pointer;
-
     user-select: none;
 }
 
@@ -587,97 +373,56 @@ main {
     color: #b87532;
 }
 
-
-/* =========================================================
-   MOVIMIENTOS
-   ========================================================= */
-
 .moves {
     margin-top: 11px;
-
     padding: 12px;
-
     background: #fff8f5;
-
     border: 1px solid #eee0d8;
-
     border-radius: 8px;
-
     font-family: monospace;
-
     color: #514a45;
-
     line-height: 1.7;
-
     overflow-x: auto;
 }
 
-
-/* =========================================================
-   DATOS VARIANTE
-   ========================================================= */
-
 .variant-data {
     color: #817871;
-
     margin-top: 9px;
-
     font-size: 13px;
 }
 
-
-/* =========================================================
-   BOTÓN MOSTRAR PARTIDAS
-   ========================================================= */
+/* BOTONES DE PARTIDAS */
 
 .show-games {
     margin-top: 13px;
-
     padding: 8px 13px;
-
     border: 1px solid #dfc5b2;
-
     border-radius: 8px;
-
     background: #fff7f2;
-
     color: #9a6438;
-
     font-size: 13px;
-
     cursor: pointer;
-
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .show-games:hover {
     background: #ffe9d9;
-
     border-color: #d6ad8e;
 }
 
-
-/* =========================================================
-   PARTIDAS
-   ========================================================= */
+/* PARTIDAS */
 
 .game {
     padding: 14px 16px;
-
     background: #fffaf7;
-
     border: 1px solid #eaded6;
-
     border-radius: 9px;
-
     margin-top: 8px;
-
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .game:hover {
     border-color: #d8bda7;
-
     background: #fff5ef;
 }
 
@@ -685,61 +430,174 @@ main {
     color: #302c29;
 }
 
-.game span {
-    color: #8b817a;
-
-    margin:
-        0 7px;
-}
-
 .game-data {
     color: #817871;
-
     margin-top: 7px;
-
     font-size: 13px;
 }
-
-
-/* =========================================================
-   ENLACES
-   ========================================================= */
 
 .game a {
     display: inline-block;
-
     margin-top: 9px;
-
     color: #b87532;
-
     text-decoration: none;
-
     font-size: 13px;
-
     font-weight: 600;
 }
 
 .game a:hover {
     color: #955d2c;
-
     text-decoration: underline;
 }
 
-
-/* =========================================================
-   PARTIDAS DE APERTURA
-   ========================================================= */
-
 .opening-games {
-    margin:
-        0
-        12px
-        12px;
+    margin: 0 12px 12px;
 }
 
+/* =========================================================
+   PESTAÑAS LICHESS / CHESS.COM
+   ========================================================= */
+
+.platform-tabs {
+    display: flex;
+    gap: 10px;
+    width: 90%;
+    max-width: 500px;
+    margin: 24px auto;
+    padding: 6px;
+    background: #fff1e8;
+    border: 1px solid #eadfd9;
+    border-radius: 13px;
+}
+
+.platform-tab {
+    flex: 1;
+    min-height: 45px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #756d68;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.platform-tab:hover {
+    background: #ffe7d7;
+}
+
+.platform-tab.active {
+    background: #e8ad73;
+    color: #30251d;
+}
+
+.platform-panel {
+    display: none;
+}
+
+.platform-panel.active {
+    display: block;
+}
 
 /* =========================================================
-   SCROLLBAR
+   CHESS.COM
+   ========================================================= */
+
+.cc-main {
+    padding-bottom: 50px;
+}
+
+.cc-loading {
+    color: #9a6438;
+}
+
+.cc-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cc-avatar {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e8ad73;
+}
+
+.cc-profile-text {
+    min-width: 0;
+}
+
+.cc-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #b87532;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cc-link:hover {
+    text-decoration: underline;
+}
+
+.cc-ratings {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.cc-ratings .stat strong {
+    font-size: 25px;
+}
+
+.cc-records {
+    margin-top: 8px;
+}
+
+.cc-record {
+    padding: 13px 0;
+    border-bottom: 1px solid #eadfd9;
+    color: #756d68;
+    line-height: 1.6;
+}
+
+.cc-record:last-child {
+    border-bottom: 0;
+}
+
+.cc-record strong {
+    color: #302c29;
+}
+
+.cc-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid #eadfd9;
+}
+
+.cc-info-row strong {
+    color: #302c29;
+}
+
+.cc-info-row span {
+    color: #756d68;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.cc-notice {
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* =========================================================
+   SCROLLBAR Y SELECCIÓN
    ========================================================= */
 
 ::-webkit-scrollbar {
@@ -752,7 +610,6 @@ main {
 
 ::-webkit-scrollbar-thumb {
     background: #dccfc8;
-
     border-radius: 10px;
 }
 
@@ -760,41 +617,28 @@ main {
     background: #c9b7ac;
 }
 
-
-/* =========================================================
-   SELECCIÓN DE TEXTO
-   ========================================================= */
-
 ::selection {
     background: #ffd9bd;
-
     color: #35291f;
 }
-
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
 
 @media (max-width: 900px) {
-
     .stats {
-        grid-template-columns:
-            repeat(2, 1fr);
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
+    .cc-ratings {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
 }
 
-
-/* =========================================================
-   TABLET / CELULAR
-   ========================================================= */
-
 @media (max-width: 700px) {
-
     header {
-        padding:
-            0 5%;
+        padding: 0 5%;
     }
 
     .subtitle {
@@ -814,32 +658,39 @@ main {
     }
 
     .search button {
-        height: 50px;
+        min-height: 50px;
     }
-
 }
 
-
-/* =========================================================
-   CELULAR PEQUEÑO
-   ========================================================= */
-
-@media (max-width: 500px) {
-
-    main {
+@media (max-width: 600px) {
+    main,
+    .cc-main {
         width: 94%;
     }
 
-    .stats {
-        grid-template-columns: 1fr;
+    .platform-tabs {
+        width: 94%;
     }
 
-    .player-name {
-        font-size: 25px;
+    .cc-profile {
+        align-items: flex-start;
+    }
+
+    .cc-info-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .cc-info-row span {
+        text-align: left;
     }
 
     .panel {
         padding: 18px;
+    }
+
+    .player-name {
+        font-size: 25px;
     }
 
     .hero {
@@ -849,5 +700,15 @@ main {
     .hero h1 {
         font-size: 28px;
     }
+}
 
+@media (max-width: 380px) {
+    .stats,
+    .cc-ratings {
+        grid-template-columns: 1fr;
+    }
+
+    .platform-tab {
+        font-size: 13px;
+    }
 }

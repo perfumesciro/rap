@@ -1,21 +1,22 @@
-
-/* =========================================================
-   CHESS SCOUT — DISEÑO GENERAL
-   ========================================================= */
+/* =====================================================
+   CHESS SCOUT — ESTILO GENERAL
+===================================================== */
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
     background: #fff7f5;
-    color: #252321;
+    color: #292522;
     font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
 }
 
 header {
-    min-height: 70px;
+    height: 75px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -26,7 +27,7 @@ header {
 
 .logo {
     font-size: 25px;
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: -0.5px;
 }
 
@@ -39,37 +40,95 @@ header {
     font-size: 14px;
 }
 
-/* CONTENIDO */
-
-main,
-.cc-main {
+main {
     width: 90%;
     max-width: 1150px;
     margin: auto;
+    padding-bottom: 60px;
 }
 
-/* BUSCADOR */
 
-.hero {
-    margin-top: 30px;
-    padding: 35px;
+/* =====================================================
+   PESTAÑAS LICHESS / CHESS.COM
+===================================================== */
+
+.platform-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 28px 0 22px;
+    padding: 6px;
     background: #fff1e8;
     border: 1px solid #eadfd9;
-    border-radius: 18px;
-    box-shadow: 0 2px 5px rgba(80,55,40,.05);
+    border-radius: 14px;
 }
 
-.hero h1 {
-    margin: 0;
-    font-size: 38px;
-    letter-spacing: -.8px;
-    color: #282522;
+.platform-tab {
+    flex: 1;
+    min-height: 48px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #756d68;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
 }
 
-.hero p {
+.platform-tab:hover {
+    background: #fff7f2;
+    color: #30251d;
+}
+
+.platform-tab.active {
+    background: #e8ad73;
+    color: #30251d;
+    box-shadow: 0 2px 5px rgba(80, 55, 40, .08);
+}
+
+.platform-panel {
+    display: none;
+}
+
+.platform-panel.active {
+    display: block;
+}
+
+
+/* =====================================================
+   PANELES
+===================================================== */
+
+.panel {
+    margin-top: 20px;
+    padding: 25px;
+    background: #fff1e8;
+    border: 1px solid #eadfd9;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(80, 55, 40, .04);
+}
+
+.panel h1 {
+    margin-bottom: 12px;
+    font-size: 32px;
+    letter-spacing: -.7px;
+}
+
+.panel h2 {
+    margin-bottom: 18px;
+    color: #292522;
+    font-size: 21px;
+}
+
+.panel p {
     color: #756d68;
     line-height: 1.6;
 }
+
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
 
 .search {
     display: flex;
@@ -97,12 +156,12 @@ main,
 
 .search input:focus {
     border-color: #e1a66c;
-    box-shadow: 0 0 0 3px rgba(225,166,108,.14);
+    box-shadow: 0 0 0 3px rgba(225, 166, 108, .14);
 }
 
 .search button {
     border: 0;
-    padding: 0 30px;
+    padding: 0 28px;
     border-radius: 12px;
     background: #e8ad73;
     color: #30251d;
@@ -116,16 +175,19 @@ main,
     transform: translateY(-1px);
 }
 
-.search button:disabled {
-    opacity: .65;
+button:disabled {
+    opacity: .6;
     cursor: wait;
     transform: none;
 }
 
-/* CARGANDO */
+
+/* =====================================================
+   CARGANDO
+===================================================== */
 
 #loading,
-.cc-loading {
+#chesscomLoading {
     display: none;
     margin-top: 22px;
     padding: 16px;
@@ -135,91 +197,60 @@ main,
     color: #665e59;
 }
 
-#loadingTitulo {
-    font-size: 16px;
-    font-weight: bold;
-    color: #3a332e;
-}
-
-#loadingTexto {
-    margin-top: 5px;
+#loadingTexto,
+#chesscomLoadingTexto {
+    margin-top: 7px;
     font-size: 14px;
     color: #817770;
 }
 
-.loading-bar {
-    width: 100%;
-    height: 7px;
-    margin-top: 13px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: #f0ddd0;
+.loader {
+    width: 25px;
+    height: 25px;
+    margin-bottom: 12px;
+    border: 3px solid #f0ddd0;
+    border-top-color: #c4864d;
+    border-radius: 50%;
+    animation: girar .8s linear infinite;
 }
 
-#loadingProgreso {
-    width: 0%;
-    height: 100%;
-    border-radius: 10px;
-    background: #e3a56b;
-    transition: width .35s ease;
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-/* ERRORES */
 
-#error,
-#chesscomError {
-    color: #bd5b51;
+/* =====================================================
+   ERRORES
+===================================================== */
+
+.error,
+.error-message {
     margin-top: 15px;
+    color: #bd5b51;
     font-size: 14px;
+    line-height: 1.5;
 }
 
-/* RESULTADOS */
 
-.resultado {
-    display: none;
-    margin-bottom: 60px;
-}
-
-/* JUGADOR */
-
-.player-card {
-    margin-top: 20px;
-    background: #fff1e8;
-    border: 1px solid #eadfd9;
-    border-radius: 15px;
-    padding: 25px;
-    box-shadow: 0 2px 5px rgba(80,55,40,.04);
-}
-
-.player-name {
-    font-size: 30px;
-    font-weight: bold;
-    color: #292522;
-    overflow-wrap: anywhere;
-}
-
-.player-data {
-    color: #756d68;
-    margin-top: 8px;
-    font-size: 14px;
-}
-
-/* ESTADÍSTICAS */
+/* =====================================================
+   ESTADÍSTICAS
+===================================================== */
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(5,1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
-    margin-top: 15px;
+    margin-top: 20px;
 }
 
 .stat {
-    min-width: 0;
+    padding: 20px;
     background: #fff1e8;
     border: 1px solid #eadfd9;
-    padding: 20px;
     border-radius: 14px;
-    box-shadow: 0 2px 4px rgba(80,55,40,.035);
+    box-shadow: 0 2px 4px rgba(80, 55, 40, .035);
 }
 
 .stat span {
@@ -229,60 +260,164 @@ main,
 
 .stat strong {
     display: block;
-    font-size: 28px;
-    margin-top: 8px;
+    margin-top: 9px;
     color: #292522;
-    overflow-wrap: anywhere;
+    font-size: 27px;
 }
 
-.win strong {
+.stat.win strong {
     color: #4c9a61;
 }
 
-.draw strong {
+.stat.draw strong {
     color: #b18a26;
 }
 
-.loss strong {
+.stat.loss strong {
     color: #c75f55;
 }
 
-/* PANELES */
 
-.panel {
-    margin-top: 20px;
-    background: #fff1e8;
-    border: 1px solid #eadfd9;
-    border-radius: 15px;
-    padding: 25px;
-    box-shadow: 0 2px 5px rgba(80,55,40,.04);
+/* =====================================================
+   PERFIL
+===================================================== */
+
+.profile-panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
-.panel h2 {
-    margin-top: 0;
-    color: #292522;
+.profile-info h2 {
+    margin-bottom: 8px;
+    font-size: 27px;
 }
 
-.info {
+.profile-info p {
+    margin-top: 5px;
     color: #756d68;
-    line-height: 1.6;
+    font-size: 14px;
 }
 
-/* APERTURAS */
 
-.opening {
-    padding: 0;
+/* =====================================================
+   PERFIL CHESS.COM
+===================================================== */
+
+.chesscom-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.chesscom-avatar {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #eadfd9;
+    background: #fff7f2;
+}
+
+.chesscom-profile-header h2 {
+    margin-bottom: 8px;
+}
+
+.chesscom-profile a,
+#chesscomEnlace {
+    display: inline-block;
     margin-top: 10px;
+    color: #b87532;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.chesscom-profile a:hover,
+#chesscomEnlace:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   RÉCORDS CHESS.COM
+===================================================== */
+
+.cc-records {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.record-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 17px;
     background: #fff7f2;
     border: 1px solid #eaded6;
     border-radius: 12px;
+}
+
+.record-card strong {
+    color: #302c29;
+    font-size: 16px;
+}
+
+.record-card span {
+    color: #756d68;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   INFORMACIÓN DEL PERFIL
+===================================================== */
+
+.cc-info {
+    display: grid;
+    gap: 0;
+}
+
+.profile-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eadfd9;
+}
+
+.profile-info-row strong {
+    color: #403a35;
+    font-size: 14px;
+}
+
+.profile-info-row span {
+    color: #756d68;
+    text-align: right;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   APERTURAS
+===================================================== */
+
+.opening {
+    margin-top: 12px;
     overflow: hidden;
-    transition: border-color .2s, box-shadow .2s;
+    background: #fff7f2;
+    border: 1px solid #eaded6;
+    border-radius: 12px;
+    transition: .2s;
 }
 
 .opening:hover {
     border-color: #dfc4ae;
-    box-shadow: 0 2px 5px rgba(100,65,40,.04);
+    box-shadow: 0 2px 5px rgba(100, 65, 40, .04);
 }
 
 .opening-title {
@@ -311,45 +446,54 @@ main,
     content: "▸";
     color: #c4864d;
     font-size: 17px;
-    margin-right: 2px;
 }
 
 .opening.open > .opening-title::before {
     content: "▾";
 }
 
+
+/* =====================================================
+   BARRAS DE SCORE
+===================================================== */
+
 .bar {
-    height: 6px;
-    background: #f0dfd4;
-    border-radius: 10px;
+    height: 7px;
     margin: 0 18px 12px;
     overflow: hidden;
+    background: #f0dfd4;
+    border-radius: 10px;
 }
 
 .bar div {
     height: 100%;
     background: #dda064;
     border-radius: 10px;
+    transition: width .3s;
 }
 
 .opening-data {
+    padding: 0 18px 16px;
     color: #817871;
     font-size: 13px;
-    padding: 0 18px 16px;
+    line-height: 1.5;
 }
+
+
+/* =====================================================
+   CONTENIDO DE APERTURAS
+===================================================== */
 
 .opening-content {
     padding-bottom: 12px;
 }
 
-/* VARIANTES */
-
 .variant {
+    margin: 10px 12px;
+    padding: 16px;
     background: #fff1e8;
     border: 1px solid #eaded6;
-    padding: 16px;
     border-radius: 11px;
-    margin: 10px 12px;
     transition: .2s;
 }
 
@@ -361,63 +505,45 @@ main,
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    cursor: pointer;
-    user-select: none;
 }
 
 .variant-top strong:first-child {
     color: #403a35;
 }
 
-.variant-top strong:last-child {
-    color: #b87532;
-}
+
+/* =====================================================
+   MOVIMIENTOS
+===================================================== */
 
 .moves {
     margin-top: 11px;
     padding: 12px;
+    overflow-x: auto;
     background: #fff8f5;
     border: 1px solid #eee0d8;
     border-radius: 8px;
-    font-family: monospace;
     color: #514a45;
+    font-family: monospace;
     line-height: 1.7;
-    overflow-x: auto;
+    white-space: normal;
 }
 
-.variant-data {
-    color: #817871;
-    margin-top: 9px;
-    font-size: 13px;
+
+/* =====================================================
+   PARTIDAS
+===================================================== */
+
+.opening-games {
+    margin: 0 12px 12px;
 }
-
-/* BOTONES DE PARTIDAS */
-
-.show-games {
-    margin-top: 13px;
-    padding: 8px 13px;
-    border: 1px solid #dfc5b2;
-    border-radius: 8px;
-    background: #fff7f2;
-    color: #9a6438;
-    font-size: 13px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.show-games:hover {
-    background: #ffe9d9;
-    border-color: #d6ad8e;
-}
-
-/* PARTIDAS */
 
 .game {
+    margin-top: 9px;
     padding: 14px 16px;
     background: #fffaf7;
     border: 1px solid #eaded6;
     border-radius: 9px;
-    margin-top: 8px;
     transition: .2s;
 }
 
@@ -431,8 +557,8 @@ main,
 }
 
 .game-data {
-    color: #817871;
     margin-top: 7px;
+    color: #817871;
     font-size: 13px;
 }
 
@@ -440,9 +566,9 @@ main,
     display: inline-block;
     margin-top: 9px;
     color: #b87532;
-    text-decoration: none;
     font-size: 13px;
     font-weight: 600;
+    text-decoration: none;
 }
 
 .game a:hover {
@@ -450,155 +576,31 @@ main,
     text-decoration: underline;
 }
 
-.opening-games {
-    margin: 0 12px 12px;
-}
 
-/* =========================================================
-   PESTAÑAS LICHESS / CHESS.COM
-   ========================================================= */
+/* =====================================================
+   INFORMACIÓN Y NOTAS
+===================================================== */
 
-.platform-tabs {
-    display: flex;
-    gap: 10px;
-    width: 90%;
-    max-width: 500px;
-    margin: 24px auto;
-    padding: 6px;
-    background: #fff1e8;
-    border: 1px solid #eadfd9;
-    border-radius: 13px;
-}
-
-.platform-tab {
-    flex: 1;
-    min-height: 45px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    color: #756d68;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.platform-tab:hover {
-    background: #ffe7d7;
-}
-
-.platform-tab.active {
-    background: #e8ad73;
-    color: #30251d;
-}
-
-.platform-panel {
-    display: none;
-}
-
-.platform-panel.active {
-    display: block;
-}
-
-/* =========================================================
-   CHESS.COM
-   ========================================================= */
-
-.cc-main {
-    padding-bottom: 50px;
-}
-
-.cc-loading {
-    color: #9a6438;
-}
-
-.cc-profile {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.cc-avatar {
-    width: 76px;
-    height: 76px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #e8ad73;
-}
-
-.cc-profile-text {
-    min-width: 0;
-}
-
-.cc-link {
-    display: inline-block;
-    margin-top: 10px;
-    color: #b87532;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.cc-link:hover {
-    text-decoration: underline;
-}
-
-.cc-ratings {
-    display: grid;
-    grid-template-columns: repeat(5,minmax(0,1fr));
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.cc-ratings .stat strong {
-    font-size: 25px;
-}
-
-.cc-records {
-    margin-top: 8px;
-}
-
-.cc-record {
-    padding: 13px 0;
-    border-bottom: 1px solid #eadfd9;
+.info {
     color: #756d68;
     line-height: 1.6;
 }
 
-.cc-record:last-child {
-    border-bottom: 0;
+#ccAnalysisNote {
+    margin-top: 15px;
 }
 
-.cc-record strong {
-    color: #302c29;
-}
-
-.cc-info-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 11px 0;
-    border-bottom: 1px solid #eadfd9;
-}
-
-.cc-info-row strong {
-    color: #302c29;
-}
-
-.cc-info-row span {
-    color: #756d68;
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-.cc-notice {
+.data-note {
     margin-top: 18px;
+    color: #817871;
     font-size: 13px;
+    line-height: 1.6;
 }
 
-/* =========================================================
-   SCROLLBAR Y SELECCIÓN
-   ========================================================= */
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
 
 ::-webkit-scrollbar {
     width: 9px;
@@ -617,26 +619,36 @@ main,
     background: #c9b7ac;
 }
 
+
+/* =====================================================
+   SELECCIÓN DE TEXTO
+===================================================== */
+
 ::selection {
     background: #ffd9bd;
     color: #35291f;
 }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+
+/* =====================================================
+   RESPONSIVE — TABLETS
+===================================================== */
 
 @media (max-width: 900px) {
+
     .stats {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .cc-ratings {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
 }
 
+
+/* =====================================================
+   RESPONSIVE — CELULARES
+===================================================== */
+
 @media (max-width: 700px) {
+
     header {
         padding: 0 5%;
     }
@@ -645,12 +657,16 @@ main,
         display: none;
     }
 
-    .hero {
-        padding: 25px;
+    main {
+        width: 94%;
     }
 
-    .hero h1 {
-        font-size: 30px;
+    .panel {
+        padding: 20px;
+    }
+
+    .panel h1 {
+        font-size: 27px;
     }
 
     .search {
@@ -660,55 +676,93 @@ main,
     .search button {
         min-height: 50px;
     }
-}
-
-@media (max-width: 600px) {
-    main,
-    .cc-main {
-        width: 94%;
-    }
 
     .platform-tabs {
-        width: 94%;
-    }
-
-    .cc-profile {
-        align-items: flex-start;
-    }
-
-    .cc-info-row {
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .cc-info-row span {
-        text-align: left;
-    }
-
-    .panel {
-        padding: 18px;
-    }
-
-    .player-name {
-        font-size: 25px;
-    }
-
-    .hero {
         margin-top: 20px;
     }
 
-    .hero h1 {
-        font-size: 28px;
+    .cc-records {
+        grid-template-columns: 1fr;
     }
+
+    .chesscom-profile-header {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .chesscom-avatar {
+        width: 65px;
+        height: 65px;
+    }
+
 }
 
-@media (max-width: 380px) {
-    .stats,
-    .cc-ratings {
-        grid-template-columns: 1fr;
+
+/* =====================================================
+   RESPONSIVE — CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .logo {
+        font-size: 22px;
     }
 
     .platform-tab {
         font-size: 13px;
+        min-height: 44px;
     }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat {
+        padding: 15px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .panel h1 {
+        font-size: 24px;
+    }
+
+    .panel h2 {
+        font-size: 19px;
+    }
+
+    .chesscom-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .profile-info-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .profile-info-row span {
+        text-align: left;
+    }
+
+    .opening-title {
+        gap: 8px;
+        padding: 14px;
+    }
+
+    .opening-title strong {
+        font-size: 13px;
+    }
+
+    .variant {
+        padding: 12px;
+    }
+
 }

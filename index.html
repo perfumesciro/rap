@@ -8,43 +8,6 @@
     <title>Chess Scout</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        .platform-selector {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin: 22px auto;
-            flex-wrap: wrap;
-        }
-        .platform-option {
-            min-width: 145px;
-            padding: 12px 22px;
-            border: 1px solid #e7d8c9;
-            border-radius: 12px;
-            background: #fffaf5;
-            color: #594536;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s ease;
-        }
-        .platform-option:hover { transform: translateY(-1px); }
-        .platform-option.active {
-            background: #e8ad73;
-            border-color: #d99555;
-            color: #30251d;
-            box-shadow: 0 3px 10px rgba(120, 75, 35, .12);
-        }
-        .platform-note {
-            margin-top: 12px;
-            font-size: 12px;
-            opacity: .72;
-            text-align: center;
-        }
-        @media (max-width: 480px) {
-            .platform-option { flex: 1; min-width: 120px; }
-        }
-    </style>
 </head>
 
 <body>
@@ -68,21 +31,10 @@
 
         <h1>Analizá un jugador</h1>
 
-        <p id="descripcionBuscador">
-            Elegí una plataforma, escribí el usuario y revisá sus partidas,
+        <p>
+            Escribí su usuario de Lichess y revisá sus partidas,
             resultados y aperturas.
         </p>
-
-        <div class="platform-selector" role="group" aria-label="Elegir plataforma">
-            <button type="button" id="opcionLichess" class="platform-option active"
-                aria-pressed="true" onclick="cambiarPlataforma('lichess')">
-                ♞ Lichess
-            </button>
-            <button type="button" id="opcionChessCom" class="platform-option"
-                aria-pressed="false" onclick="cambiarPlataforma('chesscom')">
-                ♟ Chess.com
-            </button>
-        </div>
 
         <div class="search">
 
@@ -101,10 +53,6 @@
             </button>
 
         </div>
-
-        <p class="platform-note" id="notaPlataforma">
-            Datos públicos de Lichess. Chess Scout no está afiliado a Lichess.
-        </p>
 
 
         <!-- CARGANDO -->
@@ -285,7 +233,6 @@ No se inventan estadísticas.
 
 
 const MAX_PARTIDAS = 500;
-let plataformaActual = "lichess";
 
 
 /*
@@ -318,41 +265,6 @@ const error =
 const resultado =
     document.getElementById("resultado");
 
-
-
-/*
-=========================================================
-CAMBIAR PLATAFORMA
-=========================================================
-*/
-
-function cambiarPlataforma(plataforma) {
-    plataformaActual = plataforma;
-
-    const esChessCom = plataforma === "chesscom";
-    const botonLichess = document.getElementById("opcionLichess");
-    const botonChessCom = document.getElementById("opcionChessCom");
-
-    botonLichess.classList.toggle("active", !esChessCom);
-    botonChessCom.classList.toggle("active", esChessCom);
-    botonLichess.setAttribute("aria-pressed", String(!esChessCom));
-    botonChessCom.setAttribute("aria-pressed", String(esChessCom));
-
-    usuarioInput.placeholder = esChessCom
-        ? "Usuario de Chess.com..."
-        : "Usuario de Lichess...";
-
-    document.getElementById("descripcionBuscador").textContent = esChessCom
-        ? "Escribí su usuario de Chess.com y revisá sus partidas, resultados y aperturas."
-        : "Escribí su usuario de Lichess y revisá sus partidas, resultados y aperturas.";
-
-    document.getElementById("notaPlataforma").textContent = esChessCom
-        ? "Datos públicos de Chess.com. La API puede tener una demora de actualización de hasta 12 horas. Chess Scout no está afiliado a Chess.com."
-        : "Datos públicos de Lichess. Chess Scout no está afiliado a Lichess.";
-
-    error.textContent = "";
-    resultado.style.display = "none";
-}
 
 
 /*
@@ -398,10 +310,6 @@ ANALIZAR
 */
 
 async function analizar() {
-
-    if (plataformaActual === "chesscom") {
-        return analizarChessCom();
-    }
 
     const usuario =
         usuarioInput.value.trim();
@@ -543,7 +451,9 @@ async function analizar() {
             datos,
             jugador
         );
-                /*
+
+
+        /*
         =============================================
         TERMINADO
         =============================================
@@ -585,181 +495,6 @@ async function analizar() {
 
 }
 
-
-
-/*
-=========================================================
-ANALIZAR CHESS.COM
-=========================================================
-*/
-
-async function analizarChessCom() {
-    const usuario = usuarioInput.value.trim().toLowerCase();
-
-    error.textContent = "";
-    resultado.style.display = "none";
-
-    if (!usuario) {
-        error.textContent = "Escribí un usuario de Chess.com.";
-        return;
-    }
-
-    botonAnalizar.disabled = true;
-    botonAnalizar.textContent = "ANALIZANDO...";
-
-    try {
-        mostrarCarga(
-            "♟ Buscando jugador en Chess.com...",
-            "Consultando los datos públicos.",
-            10
-        );
-
-        const jugador = await obtenerJugadorChessCom(usuario);
-
-        mostrarCarga(
-            "📥 Buscando historial de partidas...",
-            "Consultando los archivos mensuales disponibles.",
-            25
-        );
-
-        const partidasTexto = await descargarPartidasChessCom(usuario);
-
-        mostrarCarga(
-            "📚 Preparando partidas...",
-            "Organizando las partidas públicas encontradas.",
-            60
-        );
-
-        const partidas = separarPGN(partidasTexto);
-
-        if (!partidas.length) {
-            throw new Error("No encontramos partidas públicas compatibles para este usuario.");
-        }
-
-        mostrarCarga(
-            "🧠 Analizando aperturas...",
-            "Calculando resultados y variantes a partir de los PGN.",
-            78
-        );
-
-        await esperar();
-
-        const datos = construirAnalisis(partidas, usuario);
-
-        mostrarCarga(
-            "📊 Preparando resultados...",
-            "Ya casi terminamos.",
-            92
-        );
-
-        await esperar();
-
-        mostrarResultados(datos, jugador);
-
-        mostrarCarga(
-            "✅ Análisis terminado",
-            datos.total + " partidas analizadas de Chess.com.",
-            100
-        );
-
-        await esperar(350);
-
-    } catch (e) {
-        console.error(e);
-        error.textContent = e.message || "Ocurrió un error al analizar el jugador de Chess.com.";
-    } finally {
-        ocultarCarga();
-        botonAnalizar.disabled = false;
-        botonAnalizar.textContent = "ANALIZAR";
-    }
-}
-
-
-async function obtenerJugadorChessCom(usuario) {
-    const url = "https://api.chess.com/pub/player/" + encodeURIComponent(usuario);
-    const respuesta = await fetch(url);
-
-    if (respuesta.status === 404) {
-        throw new Error("No se encontró el usuario de Chess.com: " + usuario);
-    }
-    if (!respuesta.ok) {
-        throw new Error("Chess.com no pudo devolver el perfil. Código: " + respuesta.status);
-    }
-
-    const perfil = await respuesta.json();
-
-    let stats = {};
-    try {
-        const respuestaStats = await fetch(
-            "https://api.chess.com/pub/player/" + encodeURIComponent(usuario) + "/stats"
-        );
-        if (respuestaStats.ok) stats = await respuestaStats.json();
-    } catch (e) {
-        console.warn("No se pudieron cargar las estadísticas de rating de Chess.com.", e);
-    }
-
-    return {
-        username: perfil.username || usuario,
-        title: perfil.title || null,
-        url: perfil.url || "",
-        perfs: {
-            blitz: { rating: stats.chess_blitz?.last?.rating || null },
-            rapid: { rating: stats.chess_rapid?.last?.rating || null },
-            bullet: { rating: stats.chess_bullet?.last?.rating || null },
-            classical: { rating: stats.chess_daily?.last?.rating || null }
-        }
-    };
-}
-
-
-async function descargarPartidasChessCom(usuario) {
-    const base = "https://api.chess.com/pub/player/" + encodeURIComponent(usuario);
-    const respuestaArchivos = await fetch(base + "/games/archives");
-
-    if (!respuestaArchivos.ok) {
-        throw new Error("No se pudo acceder al historial público de Chess.com. Código: " + respuestaArchivos.status);
-    }
-
-    const datosArchivos = await respuestaArchivos.json();
-    const archivos = (datosArchivos.archives || []).slice().reverse();
-
-    if (!archivos.length) {
-        throw new Error("Este usuario no tiene archivos públicos de partidas en Chess.com.");
-    }
-
-    const partidasPGN = [];
-
-    // Se consultan los meses más recientes primero y se detiene al llegar al límite.
-    for (let i = 0; i < archivos.length && partidasPGN.length < MAX_PARTIDAS; i++) {
-        const respuestaMes = await fetch(archivos[i]);
-
-        if (!respuestaMes.ok) {
-            if (respuestaMes.status === 429) {
-                throw new Error("Chess.com limitó temporalmente las consultas. Esperá un momento y volvé a intentar.");
-            }
-            continue;
-        }
-
-        const datosMes = await respuestaMes.json();
-        const juegos = datosMes.games || [];
-
-        for (const juego of juegos.slice().reverse()) {
-            if (!juego.pgn) continue;
-            if (juego.rules && juego.rules !== "chess") continue;
-            partidasPGN.push(juego.pgn);
-            if (partidasPGN.length >= MAX_PARTIDAS) break;
-        }
-
-        const progreso = Math.min(55, 25 + Math.round(((i + 1) / archivos.length) * 30));
-        mostrarCarga(
-            "📥 Descargando partidas de Chess.com...",
-            partidasPGN.length + " partidas encontradas.",
-            progreso
-        );
-    }
-
-    return partidasPGN.slice(0, MAX_PARTIDAS).join("\n\n");
-}
 
 
 /*
@@ -1085,96 +820,174 @@ function construirAnalisis(
         =============================================
         */
 
-        if (        if (resultadoJugador === "victoria") {
+        if (
+            resultadoJugador ===
+            "victoria"
+        ) {
+
             victorias++;
+
         }
 
-        else if (resultadoJugador === "derrota") {
-            derrotas++;
-        }
+        else if (
+            resultadoJugador ===
+            "tablas"
+        ) {
 
-        else if (resultadoJugador === "tablas") {
             tablas++;
+
+        }
+
+        else if (
+            resultadoJugador ===
+            "derrota"
+        ) {
+
+            derrotas++;
+
         }
 
 
         /*
         =============================================
-        APERTURAS
+        APERTURA
         =============================================
         */
 
-        let nombreApertura =
-            obtenerHeader(partida, "Opening");
+        const apertura =
+            obtenerApertura(
+                partida
+            );
 
-        const eco =
-            obtenerHeader(partida, "ECO");
 
-        if (!nombreApertura) {
-            nombreApertura =
-                eco
-                    ? "Apertura " + eco
-                    : "Apertura desconocida";
-        }
+        if (!aperturas[apertura]) {
 
-        if (!aperturas[nombreApertura]) {
-            aperturas[nombreApertura] = {
-                nombre: nombreApertura,
-                eco: eco,
-                total: 0,
+            aperturas[apertura] = {
+
+                nombre:
+                    apertura,
+
+                partidas: 0,
+
                 victorias: 0,
+
+                tablas: 0,
+
                 derrotas: 0,
-                tablas: 0
+
+                juegos: [],
+
+                variantes: {}
+
             };
+
         }
 
-        aperturas[nombreApertura].total++;
 
-        if (resultadoJugador === "victoria") {
-            aperturas[nombreApertura].victorias++;
-        }
+        const datosApertura =
+            aperturas[apertura];
 
-        else if (resultadoJugador === "derrota") {
-            aperturas[nombreApertura].derrotas++;
-        }
 
-        else if (resultadoJugador === "tablas") {
-            aperturas[nombreApertura].tablas++;
-        }
+        agregarResultado(
+            datosApertura,
+            resultadoJugador
+        );
+
+
+        /*
+        Guardamos información mínima
+        de la partida.
+        */
+
+        const datosPartida =
+            crearDatosPartida(
+                partida,
+                usuario,
+                resultadoJugador
+            );
+
+
+        datosApertura.juegos.push(
+            datosPartida
+        );
 
 
         /*
         =============================================
-        VARIANTES
+        VARIANTE
         =============================================
         */
 
-        const movimientos =
-            obtenerHeader(partida, "Opening") ||
-            "Variante no identificada";
+        const linea =
+            obtenerLinea(
+                partida
+            );
 
-        if (!variantes[movimientos]) {
-            variantes[movimientos] = {
-                nombre: movimientos,
-                total: 0,
-                victorias: 0,
-                derrotas: 0,
-                tablas: 0
-            };
-        }
 
-        variantes[movimientos].total++;
+        if (linea) {
 
-        if (resultadoJugador === "victoria") {
-            variantes[movimientos].victorias++;
-        }
+            const clave =
+                apertura +
+                "|||" +
+                linea;
 
-        else if (resultadoJugador === "derrota") {
-            variantes[movimientos].derrotas++;
-        }
 
-        else if (resultadoJugador === "tablas") {
-            variantes[movimientos].tablas++;
+            if (
+                !variantes[clave]
+            ) {
+
+                variantes[clave] = {
+
+                    apertura:
+                        apertura,
+
+                    linea:
+                        linea,
+
+                    partidas: 0,
+
+                    victorias: 0,
+
+                    tablas: 0,
+
+                    derrotas: 0,
+
+                    juegos: []
+
+                };
+
+            }
+
+
+            const variante =
+                variantes[clave];
+
+
+            agregarResultado(
+                variante,
+                resultadoJugador
+            );
+
+
+            variante.juegos.push(
+                datosPartida
+            );
+
+
+            /*
+            También la guardamos
+            dentro de su apertura.
+            */
+
+            if (
+                !datosApertura.variantes[linea]
+            ) {
+
+                datosApertura.variantes[linea] =
+                    variante;
+
+            }
+
         }
 
     }
@@ -1182,26 +995,32 @@ function construirAnalisis(
 
     /*
     =============================================
-    CALCULAR SCORE
+    TOTALES
     =============================================
     */
 
     const total =
         victorias +
-        derrotas +
-        tablas;
+        tablas +
+        derrotas;
+
 
     const score =
         total > 0
-            ? ((victorias + tablas / 2) / total) * 100
-            : 0;
+            ?
+            round(
+                (
+                    victorias +
+                    tablas * 0.5
+                )
+                /
+                total
+                *
+                100
+            )
+            :
+            0;
 
-
-    /*
-    =============================================
-    DEVOLVER DATOS
-    =============================================
-    */
 
     return {
 
@@ -1211,25 +1030,25 @@ function construirAnalisis(
 
         victorias,
 
-        derrotas,
-
         tablas,
+
+        derrotas,
 
         score,
 
         aperturas:
-            Object.values(aperturas)
-                .sort(
-                    (a, b) =>
-                        b.total - a.total
-                ),
+            Object.values(
+                aperturas
+            ).sort(
+                (a, b) =>
+                    b.partidas -
+                    a.partidas
+            ),
 
         variantes:
-            Object.values(variantes)
-                .sort(
-                    (a, b) =>
-                        b.total - a.total
-                ),
+            Object.values(
+                variantes
+            ),
 
         partidas
 
@@ -1241,26 +1060,52 @@ function construirAnalisis(
 
 /*
 =========================================================
-MOSTRAR CARGA
+AGREGAR RESULTADO
 =========================================================
 */
 
-function mostrarCarga(
-    titulo,
-    descripcion,
-    progreso
+function agregarResultado(
+    objeto,
+    resultado
 ) {
 
-    carga.style.display = "block";
+    if (
+        resultado !== "victoria" &&
+        resultado !== "tablas" &&
+        resultado !== "derrota"
+    ) {
 
-    cargaTitulo.textContent =
-        titulo;
+        return;
 
-    cargaDescripcion.textContent =
-        descripcion;
+    }
 
-    barraProgreso.style.width =
-        progreso + "%";
+
+    objeto.partidas++;
+
+
+    if (
+        resultado === "victoria"
+    ) {
+
+        objeto.victorias++;
+
+    }
+
+    else if (
+        resultado === "tablas"
+    ) {
+
+        objeto.tablas++;
+
+    }
+
+    else if (
+        resultado === "derrota"
+    ) {
+
+        objeto.derrotas++;
+
+    }
 
 }
 
@@ -1268,14 +1113,83 @@ function mostrarCarga(
 
 /*
 =========================================================
-OCULTAR CARGA
+DATOS DE UNA PARTIDA
 =========================================================
 */
 
-function ocultarCarga() {
+function crearDatosPartida(
+    pgn,
+    usuario,
+    resultadoJugador
+) {
 
-    carga.style.display =
-        "none";
+    const white =
+        obtenerHeader(
+            pgn,
+            "White"
+        );
+
+    const black =
+        obtenerHeader(
+            pgn,
+            "Black"
+        );
+
+    const fecha =
+        obtenerHeader(
+            pgn,
+            "Date"
+        );
+
+    const resultado =
+        obtenerHeader(
+            pgn,
+            "Result"
+        );
+
+    const site =
+        obtenerHeader(
+            pgn,
+            "Site"
+        );
+
+
+    let rival = "Desconocido";
+
+
+    if (
+        white.toLowerCase() ===
+        usuario.toLowerCase()
+    ) {
+
+        rival = black;
+
+    }
+
+    else {
+
+        rival = white;
+
+    }
+
+
+    return {
+
+        rival,
+
+        white,
+
+        black,
+
+        fecha,
+
+        resultado,
+
+        resultadoJugador,
+
+        site
+
+    };
 
 }
 
@@ -1283,37 +1197,161 @@ function ocultarCarga() {
 
 /*
 =========================================================
-CALCULAR RATING
+APERTURA
 =========================================================
 */
 
-function obtenerRating(
-    jugador
+function obtenerApertura(
+    pgn
 ) {
 
-    if (!jugador || !jugador.perfs) {
-        return "No disponible";
-    }
+    const opening =
+        obtenerHeader(
+            pgn,
+            "Opening"
+        );
 
-    const modos = [
-        "blitz",
-        "rapid",
-        "bullet",
-        "classical"
-    ];
 
-    for (const modo of modos) {
+    if (opening) {
 
-        const rating =
-            jugador.perfs[modo]?.rating;
-
-        if (rating) {
-            return rating;
-        }
+        return opening;
 
     }
 
-    return "No disponible";
+
+    const eco =
+        obtenerHeader(
+            pgn,
+            "ECO"
+        );
+
+
+    if (eco) {
+
+        return "ECO " + eco;
+
+    }
+
+
+    return "Apertura desconocida";
+
+}
+
+
+
+/*
+=========================================================
+LÍNEA INICIAL
+=========================================================
+*/
+
+function obtenerLinea(
+    pgn
+) {
+
+    /*
+    Buscamos directamente
+    la parte de movimientos.
+    */
+
+    const separacion =
+        pgn.search(
+            /\n\s*\n/
+        );
+
+
+    if (
+        separacion === -1
+    ) {
+
+        return "";
+
+    }
+
+
+    let movimientos =
+        pgn.substring(
+            separacion
+        );
+
+
+    /*
+    Eliminar comentarios
+    */
+
+    movimientos =
+        movimientos.replace(
+            /\{[^}]*\}/g,
+            ""
+        );
+
+
+    /*
+    Eliminar variantes
+    */
+
+    movimientos =
+        movimientos.replace(
+            /\([^()]*\)/g,
+            ""
+        );
+
+
+    /*
+    Eliminar números
+    */
+
+    movimientos =
+        movimientos.replace(
+            /\d+\.(\.\.)?/g,
+            ""
+        );
+
+
+    /*
+    Eliminar resultado
+    */
+
+    movimientos =
+        movimientos.replace(
+            /\s*(1-0|0-1|1\/2-1\/2|\*)\s*$/,
+            ""
+        );
+
+
+    const tokens =
+        movimientos
+            .split(/\s+/)
+            .filter(Boolean);
+
+
+    /*
+    Solo necesitamos
+    los primeros movimientos
+    para identificar patrones.
+    */
+
+    return tokens
+        .slice(0, 12)
+        .join(" ");
+
+}
+
+
+
+/*
+=========================================================
+REDONDEAR
+=========================================================
+*/
+
+function round(
+    numero
+) {
+
+    return Math.round(
+        numero * 10
+    ) / 10;
 
 }
 
@@ -1326,7 +1364,7 @@ MOSTRAR RESULTADOS
 */
 
 function mostrarResultados(
-    datos,
+    data,
     jugador
 ) {
 
@@ -1335,98 +1373,112 @@ function mostrarResultados(
 
 
     /*
-    =============================================
-    INFORMACIÓN DEL JUGADOR
-    =============================================
+    Jugador
     */
 
-    const nombre =
-        jugador.username ||
-        datos.usuario;
+    document.getElementById(
+        "nombreJugador"
+    ).textContent =
+        jugador.username;
+
+
+    /*
+    Información
+    */
+
+    document.getElementById(
+        "datosJugador"
+    ).textContent =
+        jugador.title
+            ?
+            jugador.title +
+            " · Lichess: " +
+            jugador.username
+            :
+            "Lichess: " +
+            jugador.username;
+
+
+    /*
+    Rating
+    */
 
     const rating =
-        obtenerRating(jugador);
-
-    const plataforma =
-        plataformaActual === "chess"
-            ? "Chess.com"
-            : "Lichess";
+        obtenerRating(
+            jugador
+        );
 
 
-    nombreJugador.textContent =
-        nombre;
-
-    plataformaJugador.textContent =
-        plataforma;
-
-    ratingJugador.textContent =
-        rating;
+    document.getElementById(
+        "ratingJugador"
+    ).textContent =
+        rating
+            ?
+            "Rating: " + rating
+            :
+            "Rating no disponible";
 
 
     /*
-    =============================================
-    ESTADÍSTICAS
-    =============================================
+    Estadísticas
     */
 
-    totalPartidas.textContent =
-        datos.total;
+    document.getElementById(
+        "total"
+    ).textContent =
+        data.total;
 
-    totalVictorias.textContent =
-        datos.victorias;
 
-    totalDerrotas.textContent =
-        datos.derrotas;
+    document.getElementById(
+        "victorias"
+    ).textContent =
+        data.victorias;
 
-    totalTablas.textContent =
-        datos.tablas;
 
-    porcentajeScore.textContent =
-        datos.score.toFixed(1) + "%";
+    document.getElementById(
+        "tablas"
+    ).textContent =
+        data.tablas;
+
+
+    document.getElementById(
+        "derrotas"
+    ).textContent =
+        data.derrotas;
+
+
+    document.getElementById(
+        "porcentaje"
+    ).textContent =
+        data.score + "%";
 
 
     /*
-    =============================================
-    MOSTRAR CALIDAD
-    =============================================
+    Información de calidad
     */
 
     mostrarCalidad(
-        datos
+        data
     );
 
 
     /*
-    =============================================
-    MOSTRAR APERTURAS
-    =============================================
+    Aperturas
     */
 
     mostrarAperturas(
-        datos.aperturas
+        data.aperturas
     );
 
 
     /*
-    =============================================
-    MOSTRAR VARIANTES
-    =============================================
+    Ir hacia resultados
     */
 
-    mostrarVariantes(
-        datos.variantes
-    );
-
-
-    /*
-    =============================================
-    MOSTRAR PARTIDAS
-    =============================================
-    */
-
-    mostrarPartidas(
-        datos.partidas
-    );
+    resultado.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
 }
 
@@ -1434,31 +1486,92 @@ function mostrarResultados(
 
 /*
 =========================================================
-CALIDAD DE DATOS
+RATING
+=========================================================
+*/
+
+function obtenerRating(
+    jugador
+) {
+
+    const ratings = [
+
+        jugador.perfs?.blitz?.rating,
+
+        jugador.perfs?.rapid?.rating,
+
+        jugador.perfs?.classical?.rating,
+
+        jugador.perfs?.bullet?.rating
+
+    ];
+
+
+    for (
+        const rating of ratings
+    ) {
+
+        if (rating) {
+
+            return rating;
+
+        }
+
+    }
+
+
+    return null;
+
+}
+
+
+
+/*
+=========================================================
+CALIDAD
 =========================================================
 */
 
 function mostrarCalidad(
-    datos
+    data
 ) {
 
-    const plataforma =
-        plataformaActual === "chess"
-            ? "Chess.com"
-            : "Lichess";
+    const contenedor =
+        document.getElementById(
+            "calidadDatos"
+        );
 
-    calidadTitulo.textContent =
-        "Datos obtenidos de " + plataforma;
 
-    calidadDescripcion.textContent =
-        datos.total +
-        " partidas públicas procesadas. " +
-        "Los resultados se calcularon a partir de los PGN disponibles.";
+    if (
+        data.total < 5
+    ) {
 
-    calidadPorcentaje.textContent =
-        datos.total > 0
-            ? "Datos disponibles"
-            : "Sin datos";
+        contenedor.textContent =
+            "🔴 Hay muy pocas partidas (" +
+            data.total +
+            "). No conviene sacar conclusiones fuertes todavía.";
+
+    }
+
+    else if (
+        data.total < 15
+    ) {
+
+        contenedor.textContent =
+            "🟡 Se encontraron " +
+            data.total +
+            " partidas. Hay información útil, pero la muestra todavía es pequeña.";
+
+    }
+
+    else {
+
+        contenedor.textContent =
+            "🟢 Se analizaron " +
+            data.total +
+            " partidas públicas de Lichess. Las estadísticas se calculan a partir de esas partidas reales.";
+
+    }
 
 }
 
@@ -1474,239 +1587,866 @@ function mostrarAperturas(
     aperturas
 ) {
 
-    contenedorAperturas.innerHTML =
-        "";
-
-    if (!aperturas.length) {
-
-        contenedorAperturas.innerHTML =
-            "<p>No hay aperturas disponibles.</p>";
-
-        return;
-
-    }
-
-
-    for (
-        const apertura of aperturas
-    ) {
-
-        const porcentaje =
-            apertura.total > 0
-                ? (
-                    apertura.victorias /
-                    apertura.total
-                ) * 100
-                : 0;
-
-
-        const elemento =
-            document.createElement("div");
-
-        elemento.className =
-            "apertura-item";
-
-
-        elemento.innerHTML = `
-            <div class="apertura-info">
-                <strong>${escapeHTML(apertura.nombre)}</strong>
-                <span>${apertura.total} partidas</span>
-            </div>
-
-            <div class="apertura-barra">
-                <div
-                    class="apertura-progreso"
-                    style="width:${porcentaje}%"
-                ></div>
-            </div>
-
-            <div class="apertura-detalles">
-                <span>Victorias: ${apertura.victorias}</span>
-                <span>Derrotas: ${apertura.derrotas}</span>
-                <span>Tablas: ${apertura.tablas}</span>
-            </div>
-        `;
-
-        contenedorAperturas.appendChild(
-            elemento
+    const contenedor =
+        document.getElementById(
+            "aperturas"
         );
 
-    }
 
-}/*
-=========================================================
-MOSTRAR VARIANTES
-=========================================================
-*/
+    contenedor.innerHTML =
+        "";
 
-function mostrarVariantes(variantes) {
 
-    contenedorVariantes.innerHTML = "";
+    if (
+        !aperturas.length
+    ) {
 
-    if (!variantes.length) {
-        contenedorVariantes.innerHTML =
-            "<p>No hay variantes disponibles.</p>";
+        contenedor.innerHTML =
+            "<p class='info'>No hay datos de aperturas.</p>";
+
         return;
+
     }
 
-    for (const variante of variantes) {
 
-        const porcentaje =
-            variante.total > 0
-                ? (variante.victorias / variante.total) * 100
-                : 0;
+    /*
+    Fragment mejora el rendimiento
+    al insertar muchas aperturas.
+    */
 
-        const elemento = document.createElement("div");
+    const fragment =
+        document.createDocumentFragment();
 
-        elemento.className = "variante-item";
 
-        elemento.innerHTML = `
-            <div class="variante-info">
-                <strong>${escapeHTML(variante.nombre)}</strong>
-                <span>${variante.total} partidas</span>
-            </div>
+    aperturas.forEach(
+        apertura => {
 
-            <div class="variante-barra">
+            const elemento =
+                document.createElement(
+                    "div"
+                );
+
+
+            elemento.className =
+                "opening";
+
+
+            const porcentaje =
+                calcularPorcentaje(
+                    apertura
+                );
+
+
+            /*
+            =========================================
+            CABECERA
+            =========================================
+            */
+
+            const titulo =
+                document.createElement(
+                    "div"
+                );
+
+
+            titulo.className =
+                "opening-title";
+
+
+            titulo.innerHTML = `
+
+                <strong>
+                    ${escapeHTML(
+                        apertura.nombre
+                    )}
+                </strong>
+
+                <strong>
+                    ${porcentaje}%
+                </strong>
+
+            `;
+
+
+            /*
+            =========================================
+            INFORMACIÓN
+            =========================================
+            */
+
+            const info =
+                document.createElement(
+                    "div"
+                );
+
+
+            info.className =
+                "opening-data";
+
+
+            info.innerHTML = `
+
+                ${apertura.partidas} partidas
+
+                ·
+
+                ${apertura.victorias} victorias
+
+                ·
+
+                ${apertura.tablas} tablas
+
+                ·
+
+                ${apertura.derrotas} derrotas
+
+            `;
+
+
+            /*
+            =========================================
+            BARRA
+            =========================================
+            */
+
+            const barra =
+                document.createElement(
+                    "div"
+                );
+
+
+            barra.className =
+                "bar";
+
+
+            barra.innerHTML = `
+
                 <div
-                    class="variante-progreso"
-                    style="width:${porcentaje}%"
+                    style="
+                        width:${Math.min(
+                            porcentaje,
+                            100
+                        )}%
+                    "
                 ></div>
-            </div>
 
-            <div class="variante-detalles">
-                <span>Victorias: ${variante.victorias}</span>
-                <span>Derrotas: ${variante.derrotas}</span>
-                <span>Tablas: ${variante.tablas}</span>
-            </div>
-        `;
-
-        contenedorVariantes.appendChild(elemento);
-    }
-}
+            `;
 
 
-/*
-=========================================================
-MOSTRAR PARTIDAS
-=========================================================
-*/
+            /*
+            =========================================
+            CONTENIDO OCULTO
+            =========================================
+            */
 
-function mostrarPartidas(partidas) {
+            const contenido =
+                document.createElement(
+                    "div"
+                );
 
-    contenedorPartidas.innerHTML = "";
 
-    if (!partidas.length) {
-        contenedorPartidas.innerHTML =
-            "<p>No hay partidas disponibles.</p>";
-        return;
-    }
+            contenido.className =
+                "opening-content";
 
-    const limite = Math.min(partidas.length, 100);
 
-    for (let i = 0; i < limite; i++) {
+            contenido.style.display =
+                "none";
 
-        const partida = partidas[i];
 
-        const blanco =
-            obtenerHeader(partida, "White") || "Desconocido";
+            /*
+            =========================================
+            VARIANTES
+            =========================================
+            */
 
-        const negro =
-            obtenerHeader(partida, "Black") || "Desconocido";
+            const variantes =
+                Object.values(
+                    apertura.variantes
+                );
 
-        const resultadoPartida =
-            obtenerHeader(partida, "Result") || "Sin resultado";
 
-        const fecha =
-            obtenerHeader(partida, "Date") || "Fecha desconocida";
+            if (
+                variantes.length
+            ) {
 
-        const apertura =
-            obtenerHeader(partida, "Opening") || "Apertura no identificada";
+                variantes
+                    .sort(
+                        (a, b) =>
+                            b.partidas -
+                            a.partidas
+                    )
+                    .forEach(
+                        variante => {
 
-        const sitio =
-            obtenerHeader(partida, "Site");
+                            contenido.appendChild(
+                                crearVariante(
+                                    variante
+                                )
+                            );
 
-        const elemento = document.createElement("div");
+                        }
+                    );
 
-        elemento.className = "partida-item";
-
-        elemento.innerHTML = `
-            <div class="partida-info">
-                <strong>${escapeHTML(blanco)} vs ${escapeHTML(negro)}</strong>
-                <span>${escapeHTML(fecha)}</span>
-            </div>
-
-            <div class="partida-detalles">
-                <span>Resultado: ${escapeHTML(resultadoPartida)}</span>
-                <span>${escapeHTML(apertura)}</span>
-            </div>
-
-            ${
-                sitio && /^https?:\/\//i.test(sitio)
-                    ? `<a href="${escapeHTML(sitio)}"
-                         target="_blank"
-                         rel="noopener noreferrer">
-                         Ver partida
-                       </a>`
-                    : ""
             }
+
+
+            /*
+            =========================================
+            PARTIDAS SIN VARIANTE
+            =========================================
+            */
+
+            const juegosSinVariante =
+                apertura.juegos;
+
+
+            /*
+            Mostramos las partidas
+            debajo de las variantes.
+            */
+
+            if (
+                juegosSinVariante.length
+            ) {
+
+                const tituloPartidas =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                tituloPartidas.className =
+                    "variant-data";
+
+
+                tituloPartidas.style.marginTop =
+                    "18px";
+
+
+                tituloPartidas.innerHTML =
+                    "<strong>♟ Partidas de esta apertura</strong>";
+
+
+                contenido.appendChild(
+                    tituloPartidas
+                );
+
+
+                /*
+                Lazy rendering:
+                las partidas se crean
+                solamente cuando se abre
+                la apertura.
+                */
+
+                let partidasCreadas =
+                    false;
+
+
+                const botonPartidas =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                botonPartidas.textContent =
+                    "Mostrar partidas";
+
+
+                botonPartidas.className =
+                    "show-games";
+
+
+                contenido.appendChild(
+                    botonPartidas
+                );
+
+
+                const lista =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                lista.className =
+                    "opening-games";
+
+
+                lista.style.display =
+                    "none";
+
+
+                contenido.appendChild(
+                    lista
+                );
+
+
+                botonPartidas.addEventListener(
+                    "click",
+                    () => {
+
+                        if (
+                            !partidasCreadas
+                        ) {
+
+                            const fragmentGames =
+                                document.createDocumentFragment();
+
+
+                            apertura.juegos.forEach(
+                                juego => {
+
+                                    fragmentGames.appendChild(
+                                        crearPartida(
+                                            juego
+                                        )
+                                    );
+
+                                }
+                            );
+
+
+                            lista.appendChild(
+                                fragmentGames
+                            );
+
+
+                            partidasCreadas =
+                                true;
+
+                        }
+
+
+                        const abierta =
+                            lista.style.display !==
+                            "none";
+
+
+                        lista.style.display =
+                            abierta
+                                ?
+                                "none"
+                                :
+                                "block";
+
+
+                        botonPartidas.textContent =
+                            abierta
+                                ?
+                                "Mostrar partidas"
+                                :
+                                "Ocultar partidas";
+
+                    }
+                );
+
+            }
+
+
+            /*
+            =========================================
+            CLICK EN APERTURA
+            =========================================
+            */
+
+            titulo.addEventListener(
+                "click",
+                () => {
+
+                    const abierta =
+                        contenido.style.display !==
+                        "none";
+
+
+                    contenido.style.display =
+                        abierta
+                            ?
+                            "none"
+                            :
+                            "block";
+
+
+                    elemento.classList.toggle(
+                        "open",
+                        !abierta
+                    );
+
+                }
+            );
+
+
+            /*
+            =========================================
+            INSERTAR
+            =========================================
+            */
+
+            elemento.appendChild(
+                titulo
+            );
+
+            elemento.appendChild(
+                barra
+            );
+
+            elemento.appendChild(
+                info
+            );
+
+            elemento.appendChild(
+                contenido
+            );
+
+
+            fragment.appendChild(
+                elemento
+            );
+
+        }
+    );
+
+
+    contenedor.appendChild(
+        fragment
+    );
+
+}
+
+
+
+/*
+=========================================================
+CREAR VARIANTE
+=========================================================
+*/
+
+function crearVariante(
+    variante
+) {
+
+    const elemento =
+        document.createElement(
+            "div"
+        );
+
+
+    elemento.className =
+        "variant";
+
+
+    /*
+    CABECERA
+    */
+
+    const cabecera =
+        document.createElement(
+            "div"
+        );
+
+
+    cabecera.className =
+        "variant-top";
+
+
+    cabecera.innerHTML = `
+
+        <strong>
+            ▸ Variante
+        </strong>
+
+        <strong>
+            ${calcularPorcentaje(
+                variante
+            )}%
+        </strong>
+
+    `;
+
+
+    /*
+    MOVIMIENTOS
+    */
+
+    const movimientos =
+        document.createElement(
+            "div"
+        );
+
+
+    movimientos.className =
+        "moves";
+
+
+    movimientos.textContent =
+        variante.linea;
+
+
+    /*
+    DATOS
+    */
+
+    const datos =
+        document.createElement(
+            "div"
+        );
+
+
+    datos.className =
+        "variant-data";
+
+
+    datos.innerHTML = `
+
+        ${variante.partidas} partidas
+
+        ·
+
+        ${variante.victorias} victorias
+
+        ·
+
+        ${variante.tablas} tablas
+
+        ·
+
+        ${variante.derrotas} derrotas
+
+    `;
+
+
+    /*
+    PARTIDAS DE LA VARIANTE
+    */
+
+    const contenido =
+        document.createElement(
+            "div"
+        );
+
+
+    contenido.style.display =
+        "none";
+
+
+    contenido.className =
+        "variant-games";
+
+
+    /*
+    Las partidas no se crean
+    hasta que se abre la variante.
+    */
+
+    let creadas =
+        false;
+
+
+    cabecera.addEventListener(
+        "click",
+        () => {
+
+            const abierta =
+                contenido.style.display !==
+                "none";
+
+
+            if (
+                !creadas &&
+                !abierta
+            ) {
+
+                const fragment =
+                    document.createDocumentFragment();
+
+
+                variante.juegos.forEach(
+                    juego => {
+
+                        fragment.appendChild(
+                            crearPartida(
+                                juego
+                            )
+                        );
+
+                    }
+                );
+
+
+                contenido.appendChild(
+                    fragment
+                );
+
+
+                creadas =
+                    true;
+
+            }
+
+
+            contenido.style.display =
+                abierta
+                    ?
+                    "none"
+                    :
+                    "block";
+
+
+            const strong =
+                cabecera.querySelector(
+                    "strong"
+                );
+
+
+            strong.textContent =
+                abierta
+                    ?
+                    "▸ Variante"
+                    :
+                    "▾ Variante";
+
+        }
+    );
+
+
+    elemento.appendChild(
+        cabecera
+    );
+
+    elemento.appendChild(
+        movimientos
+    );
+
+    elemento.appendChild(
+        datos
+    );
+
+    elemento.appendChild(
+        contenido
+    );
+
+
+    return elemento;
+
+}
+
+
+
+/*
+=========================================================
+CREAR PARTIDA
+=========================================================
+*/
+
+function crearPartida(
+    partida
+) {
+
+    const elemento =
+        document.createElement(
+            "div"
+        );
+
+
+    elemento.className =
+        "game";
+
+
+    let resultadoTexto =
+        "Desconocido";
+
+
+    if (
+        partida.resultadoJugador ===
+        "victoria"
+    ) {
+
+        resultadoTexto =
+            "🟢 Victoria";
+
+    }
+
+    else if (
+        partida.resultadoJugador ===
+        "derrota"
+    ) {
+
+        resultadoTexto =
+            "🔴 Derrota";
+
+    }
+
+    else if (
+        partida.resultadoJugador ===
+        "tablas"
+    ) {
+
+        resultadoTexto =
+            "🟡 Tablas";
+
+    }
+
+
+    let enlace =
+        "";
+
+
+    if (
+        partida.site &&
+        partida.site.startsWith(
+            "https://lichess.org/"
+        )
+    ) {
+
+        enlace = `
+
+            <a
+                href="${escapeHTML(
+                    partida.site
+                )}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Ver partida en Lichess →
+            </a>
+
         `;
 
-        contenedorPartidas.appendChild(elemento);
     }
+
+
+    elemento.innerHTML = `
+
+        <strong>
+            ${escapeHTML(
+                partida.rival ||
+                "Rival desconocido"
+            )}
+        </strong>
+
+        <div class="game-data">
+
+            ${resultadoTexto}
+
+            ·
+
+            ${escapeHTML(
+                partida.fecha ||
+                "Fecha desconocida"
+            )}
+
+        </div>
+
+        ${enlace}
+
+    `;
+
+
+    return elemento;
+
 }
+
 
 
 /*
 =========================================================
-ESCAPAR HTML
+CALCULAR PORCENTAJE
 =========================================================
 */
 
-function escapeHTML(valor) {
+function calcularPorcentaje(
+    datos
+) {
 
-    return String(valor)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    if (
+        !datos.partidas
+    ) {
+
+        return 0;
+
+    }
+
+
+    return round(
+        (
+            datos.victorias +
+            datos.tablas * 0.5
+        )
+        /
+        datos.partidas
+        *
+        100
+    );
 
 }
 
 
+
 /*
 =========================================================
-BUSCAR CON ENTER
+ESCAPE HTML
 =========================================================
 */
 
-usuarioInput.addEventListener("keydown", function(evento) {
+function escapeHTML(
+    texto
+) {
 
-    if (evento.key === "Enter") {
+    return String(
+        texto || ""
+    )
 
-        if (plataformaActual === "chess") {
-            analizarChessCom();
-        } else {
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+
+/*
+=========================================================
+ENTER
+=========================================================
+*/
+
+usuarioInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter"
+        ) {
+
             analizar();
+
         }
 
     }
-
-});/*
-=========================================================
-INICIALIZACIÓN
-=========================================================
-*/
-
-// Mostrar Lichess como plataforma inicial.
-if (typeof cambiarPlataforma === "function") {
-    cambiarPlataforma("lichess");
-}
-
-// Dejar preparado el buscador.
-usuarioInput.focus();
+);
 
 </script>
 
 </body>
+
 </html>
